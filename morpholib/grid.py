@@ -65,8 +65,6 @@ class Point(morpho.Figure):
         # Convert to complex if given as a tuple
         if type(pos) in (tuple, list):
             pos = pos[0] + 1j*pos[1]
-        else:
-            pos = complex(pos)
 
         # pos = morpho.Tweenable("pos", pos, tags=["complex", "position"])
         # strokeWeight = morpho.Tweenable("strokeWeight", strokeWeight, tags=["scalar"])
