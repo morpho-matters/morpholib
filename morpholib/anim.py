@@ -793,6 +793,30 @@ class Frame(BoundingBoxFigure):
 
         return self
 
+    # Shifts a subset of subfigures to a different position
+    # in the subfigure list.
+    #
+    # INPUTS
+    # select = Selection of subfigures to shift. Can be a single
+    #       index, a slice, a choice function, or a combination of
+    #       these expressed as a tuple/iterable.
+    # beforeFigure = Index to shift the selected subfigures before.
+    #       Note that this index is relative to the frame with
+    #       the selected subfigures removed. So for example,
+    #       frm.subshift(1, beforeFigure=3) will shift the first
+    #       subfigure to be behind what was originally the subfigure
+    #       at index 4.
+    #       Negative indices will be interpreted cyclically, and
+    #       can also be specified by passing in the subfigure object
+    #       itself rather than an index value.
+    #       Default: inf (shift to the end of the subfigure list)
+    #
+    # frame.subshift(select, beforeFigure) is equivalent to calling
+    # frame.merge(frame.cut[select], beforeFigure=beforeFigure)
+    def subshift(self, select, beforeFigure=oo):
+        self.merge(self.cut[select], beforeFigure=beforeFigure)
+        return self
+
     # Attempts to convert a copy of the Frame into the given
     # frame type.
     #
