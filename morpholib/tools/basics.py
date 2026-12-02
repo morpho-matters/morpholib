@@ -195,8 +195,8 @@ def roundIn(x):
 # matches that of rounding the cumulative sum sequence
 # of the original list: [1/3, 2/3, 1].
 #
-# The output is a numpy array but can be recast as a native
-# Python type by chaining the `.tolist()` method.
+# Output will be a python list unless the input sequence was
+# a numpy array, in which case, a numpy array is outputed.
 #
 # Optionally an additional parameter `decimals` may be provided
 # to specify the number of decimal places to round to.
