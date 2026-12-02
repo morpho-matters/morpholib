@@ -4590,8 +4590,8 @@ class Animation(object):
             # indices of frameDelays need to be changed to.
             for index in self.delays:
                 # Skip if delay index is out of range OR
-                # the delay is only one frame long or shorter.
-                if not(firstIndex <= index <= finalIndex) or self.delays[index] <= 1:
+                # the delay is (somehow) less than 1.
+                if not(firstIndex <= index <= finalIndex) or self.delays[index] < 1:
                     continue
 
                 # Update frameDelays with the delay value
