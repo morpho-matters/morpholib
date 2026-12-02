@@ -5124,6 +5124,9 @@ class IntDict(dict):
 
         super().__setitem__(key, value)
 
+    def __repr__(self):
+        return f"IntDict({super().__repr__()})"
+
 ### HELPERS ###
 
 # Draws an ellipse at the point (x,y) with width 2a
