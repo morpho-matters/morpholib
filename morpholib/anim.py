@@ -4031,30 +4031,26 @@ class Animation(object):
 
     # Speed up all layers by the specified factor.
     # See Layer.speedUp() for more info.
+    #
+    # Note that this method will sort the delays dict.
     def speedUp(self, factor): #, center=0):
         # FUTURE: Implement different centers for animation speedUp()/slowDown()
         for layer in self.layers:
             layer.speedUp(factor, center=0, useOffset=True, ignoreMask=False)
 
-        newDelays = {}
-        drift = 0  # Cumulative round-off error of delay frames.
-        for keyID in self.delays:
-            delay = self.delays[keyID]
+        # Adjust animation delays
+        sortedKeys = sorted(self.delays.keys())
+        newDelayList = [self.delays[keyID]/factor for keyID in sortedKeys]
+        newDelayList = roundStable(newDelayList)
+        newDelays = dict()
+        for keyID, newDelay in zip(sortedKeys, newDelayList):
             newID = round(keyID/factor)
-            newDelay = round(delay/factor) if delay != oo else oo
-
-            # Update drift value and then correct newDelay if drift
-            # is now more than half a frame.
-            if delay != oo:
-                drift += round(delay/factor) - delay/factor
-                if abs(drift) > 0.5:
-                    correction = -round(drift)
-                    newDelay += correction
-                    drift += correction
-
             # The complication is because dropping frame rates could cause
             # a collision among keyIDs. Add them instead of replacing!
-            newDelays[newID] = newDelay if newID not in newDelays else newDelays[newID] + newDelay
+            if newID in newDelays:
+                newDelays[newID] += newDelay
+            else:
+                newDelays[newID] = newDelay
         self.delays = newDelays
 
         # Adjust firstIndex and finalIndex
