@@ -195,6 +195,9 @@ def roundIn(x):
 # matches that of rounding the cumulative sum sequence
 # of the original list: [1/3, 2/3, 1].
 #
+# Invalid values like inf or nan will be skipped as part of
+# rounding, but preserved in the final output.
+#
 # Output will be a python list unless the input sequence was
 # a numpy array, in which case, a numpy array is outputed.
 #
@@ -202,12 +205,19 @@ def roundIn(x):
 # to specify the number of decimal places to round to.
 # Default: 0 (round to the nearest int)
 def roundStable(nums, decimals=0):
-    result = np.diff(np.insert(np.round(np.cumsum(nums), decimals), 0, 0))
-    if decimals == 0:
-        result = result.astype(int)
+    array = np.array(nums)
+
+    # Get mask for the good values in the array (not inf and not nan)
+    # and perform the computation only on the good subarray.
+    goodpart = ~(np.isinf(array) | np.isnan(array))
+    array[goodpart] = np.diff(np.insert(np.round(np.cumsum(array[goodpart]), decimals), 0, 0))
+    # Convert to int array if the original array contained no
+    # bad values.
+    if decimals == 0 and np.all(goodpart):
+        array = array.astype(int)
     if not isinstance(nums, np.ndarray):
-        result = result.tolist()
-    return result
+        array = array.tolist()
+    return array
 
 # If a float is equal to an int, converts it into an int.
 def squeezeFloat(number):
