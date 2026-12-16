@@ -3,7 +3,7 @@
 
 Read LaTeX code from stdin and render a SVG using LaTeX + dvisvgm.
 
-Modified by Kenneth Small for use in Morpho.
+Modified by Penny Small for use in Morpho.
 """
 
 """
